@@ -1,0 +1,125 @@
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --ink: #14232e;
+  --muted: #55697a;
+  --line: #d3dde5;
+  --accent: #0b6e72;
+  --accent-ink: #ffffff;
+  --focus: #e0a100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1a22;
+    --surface: #162631;
+    --ink: #e8f0f5;
+    --muted: #93a8b7;
+    --line: #28404f;
+    --accent: #4fc4c8;
+    --accent-ink: #0f1a22;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.5rem;
+}
+
+.brand {
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.5rem;
+}
+
+.lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 60ch; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search {
+  width: 100%;
+  font: inherit;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.search:focus-visible { border-color: var(--accent); }
+
+.project-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-list li { border-bottom: 1px solid var(--line); }
+
+.project-link {
+  display: block;
+  padding: 1rem 0.25rem;
+  text-decoration: none;
+}
+.project-link:hover .project-name { color: var(--accent); text-decoration: underline; }
+
+.project-name { display: block; font-weight: 700; font-size: 1.1rem; }
+.project-desc { display: block; color: var(--muted); }
+
+.empty {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--accent); }
+.status { font-weight: 700; color: var(--accent); margin: 0 0 0.75rem; }
+
+.favorite {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.favorite.is-on { background: var(--accent); color: var(--accent-ink); }
